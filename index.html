@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Круг — друзья и приглашения</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">◎</span> Круг</a>
+      <div class="top-actions"><span id="health" class="connection">Проверяем API</span><button id="session" class="quiet">Подключить аккаунт</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">ДРУЗЬЯ И ПРИГЛАШЕНИЯ</p><h1>Твой круг общения</h1><p>Приглашай людей, отправляй заявки и находи своих друзей в одном месте.</p></div>
+        <div class="rings" aria-hidden="true"></div>
+      </section>
+      <div class="toolbar">
+        <nav aria-label="Разделы" id="nav">
+          <button data-view="friends">Друзья</button><button data-view="requests">Заявки</button><button data-view="referrals">Приглашения</button><button data-view="join">Регистрация</button>
+        </nav>
+        <button class="quiet" id="reload">Обновить</button>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="auth">
+    <form id="auth-form">
+      <h2>Подключить аккаунт</h2>
+      <p>Вставь Bearer JWT для локального API. Токен хранится в памяти до перезагрузки страницы.</p>
+      <label>JWT<input name="token" type="password" required autocomplete="off" spellcheck="false"></label>
+      <p class="error" id="auth-error" role="status"></p>
+      <div class="actions"><button type="button" class="quiet" id="close-auth">Закрыть</button><button type="button" class="quiet" id="logout">Выйти</button><button class="primary">Подключить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
